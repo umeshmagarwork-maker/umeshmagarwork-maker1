@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verified B2B Leads — Digital Marketing Agencies India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0e0e0d;
+  --ink-soft: #3a3a38;
+  --ink-muted: #888880;
+  --gold: #b8922a;
+  --gold-light: #d4a84b;
+  --cream: #f7f4ef;
+  --surface: #faf8f4;
+  --line: rgba(14,14,13,0.1);
+  --line-strong: rgba(14,14,13,0.2);
+}
+ 
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+html { scroll-behavior: smooth; }
+ 
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+ 
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: transform .1s, width .2s, height .2s, background .2s;
+}
+.cursor-ring {
+  position: fixed;
+  width: 32px; height: 32px;
+  border: 1px solid var(--gold-light);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform .18s ease, width .2s, height .2s, opacity .2s;
+  opacity: .5;
+}
+body:hover .cursor { opacity: 1; }
+ 
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: .4;
+}
+ 
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 500;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.25rem 3rem;
+  border-bottom: 1px solid transparent;
+  transition: all .4s;
+  backdrop-filter: blur(0px);
+}
+nav.scrolled {
+  background: rgba(247,244,239,0.92);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(12px);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: .5px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex; gap: 2.5rem; list-style: none;
+}
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: color .2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: .55rem 1.4rem;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  text-decoration: none;
+  transition: all .2s;
+}
+.nav-cta:hover { background: var(--ink); color: var(--cream); }
+ 
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 3rem 5rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg-line {
+  position: absolute;
+  top: 0; right: 12%;
+  width: 1px; height: 100%;
+  background: var(--line);
+}
+.hero-bg-line2 {
+  position: absolute;
+  top: 0; right: 28%;
+  width: 1px; height: 100%;
+  background: var(--line);
+}
+.hero-index {
+  position: absolute;
+  top: 45%; right: 3rem;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--ink-muted);
+  writing-mode: vertical-rl;
+}
+.hero-eyebrow {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUp .7s .2s forwards;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -1px;
+  color: var(--ink);
+  max-width: 800px;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp .8s .35s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.hero-bottom {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  margin-top: 3rem;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUp .7s .55s forwards;
+}
+.hero-desc {
+  font-size: 14px; font-weight: 300; line-height: 1.8;
+  color: var(--ink-soft);
+  max-width: 360px;
+}
+.hero-stat-row {
+  display: flex; gap: 3rem;
+}
+.hero-stat { text-align: right; }
+.hero-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 40px; font-weight: 300;
+  color: var(--ink); line-height: 1;
+}
+.hero-stat-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ink-muted); margin-top: .2rem;
+}
+.scroll-indicator {
+  position: absolute;
+  bottom: 2rem; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--ink-muted);
+  opacity: 0;
+  animation: fadeUp .6s 1.1s forwards;
+}
+.scroll-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s infinite;
+}
+ 
+/* MARQUEE */
+.marquee-wrap {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0;
+  overflow: hidden;
+  background: var(--surface);
+}
+.marquee-track {
+  display: flex; gap: 4rem;
+  animation: marquee 22s linear infinite;
+  white-space: nowrap;
+  width: max-content;
+}
+.marquee-item {
+  font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--ink-muted);
+  display: flex; align-items: center; gap: 1rem;
+}
+.marquee-dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+ 
+/* SECTION BASE */
+section { padding: 6rem 3rem; }
+.section-label {
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300; line-height: 1.15;
+  color: var(--ink);
+}
+.section-title em { font-style: italic; }
+ 
+/* HOW IT WORKS */
+.how-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 4rem;
+  border: 1px solid var(--line);
+}
+.how-item {
+  padding: 2.5rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  transition: background .2s;
+}
+.how-item:hover { background: var(--surface); }
+.how-item:nth-child(2n) { border-right: none; }
+.how-item:nth-last-child(-n+2) { border-bottom: none; }
+.how-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px; font-weight: 300;
+  color: var(--line-strong);
+  position: absolute; top: 1.5rem; right: 2rem;
+  line-height: 1;
+}
+.how-step-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: .75rem;
+}
+.how-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 400;
+  color: var(--ink); margin-bottom: .75rem;
+}
+.how-desc {
+  font-size: 13px; font-weight: 300; line-height: 1.8;
+  color: var(--ink-soft);
+}
+ 
+/* PRICING */
+.pricing-section { background: var(--ink); }
+.pricing-section .section-label { color: var(--gold-light); }
+.pricing-section .section-title { color: var(--cream); }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 3.5rem;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.p-card {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  display: flex; flex-direction: column;
+  transition: background .25s;
+  position: relative;
+}
+.p-card:last-child { border-right: none; }
+.p-card:hover { background: rgba(255,255,255,0.03); }
+.p-card.featured { background: rgba(184,146,42,0.06); }
+.p-featured-tag {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  padding: 3px 10px;
+  border: 1px solid rgba(184,146,42,0.4);
+  color: var(--gold-light);
+}
+.p-tier {
+  font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); margin-bottom: .75rem;
+}
+.p-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px; font-weight: 400; color: var(--cream);
+  margin-bottom: .3rem;
+}
+.p-tagline {
+  font-size: 12px; font-weight: 300;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 2rem; line-height: 1.5;
+}
+.p-volume {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 1.5rem; margin-bottom: 1.5rem;
+}
+.p-vol-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px; font-weight: 300;
+  color: var(--cream); line-height: 1;
+}
+.p-vol-label {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.3); margin-top: .2rem;
+}
+.p-section-label {
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  color: rgba(255,255,255,0.25); margin-bottom: .75rem; margin-top: 1.5rem;
+}
+.p-feats { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.p-feat {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 12.5px; font-weight: 300;
+  color: rgba(255,255,255,0.65); line-height: 1.45;
+}
+.p-feat-icon { color: var(--gold-light); min-width: 12px; margin-top: 1px; font-size: 11px; }
+.p-feat-icon.plus { color: #7baee0; }
+.p-feat-icon.star { color: var(--gold-light); }
+.p-price-block {
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 1.5rem; margin-top: 1.5rem;
+}
+.p-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px; font-weight: 300;
+  color: var(--cream); line-height: 1;
+}
+.p-price-meta {
+  font-size: 11px; font-weight: 300;
+  color: rgba(255,255,255,.3); margin-top: .2rem;
+}
+.p-delivery {
+  font-size: 11px; color: rgba(255,255,255,.25);
+  margin-top: .3rem;
+}
+.p-cta {
+  display: block; width: 100%;
+  margin-top: 1.25rem; padding: .75rem;
+  text-align: center; text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  font-weight: 400;
+  border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7);
+  transition: all .2s;
+}
+.p-cta:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.3);
+  color: var(--cream);
+}
+.p-cta.featured-cta {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--ink);
+}
+.p-cta.featured-cta:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+}
+.pricing-footnote {
+  margin-top: 2rem; padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  display: flex; gap: 2.5rem; flex-wrap: wrap;
+}
+.pf-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 11px; color: rgba(255,255,255,0.25);
+  letter-spacing: .5px;
+}
+.pf-dot {
+  width: 3px; height: 3px; border-radius: 50%;
+  background: var(--gold); opacity: .6;
+}
+ 
+/* WHAT YOU GET */
+.deliverable-section { background: var(--surface); }
+.deliverable-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 3.5rem;
+  border: 1px solid var(--line);
+}
+.d-item {
+  padding: 2rem 1.75rem;
+  border-right: 1px solid var(--line);
+  transition: background .2s;
+}
+.d-item:last-child { border-right: none; }
+.d-item:hover { background: white; }
+.d-icon {
+  font-size: 20px; margin-bottom: 1rem;
+  width: 40px; height: 40px;
+  border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center;
+}
+.d-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px; font-weight: 400;
+  color: var(--ink); margin-bottom: .5rem;
+}
+.d-desc {
+  font-size: 12px; font-weight: 300; line-height: 1.75;
+  color: var(--ink-soft);
+}
+ 
+/* FINAL CTA */
+.cta-section {
+  text-align: center;
+  padding: 7rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.cta-bg-circle {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.cta-bg-circle2 {
+  position: absolute;
+  width: 900px; height: 900px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.cta-section .section-title {
+  font-size: clamp(38px, 5vw, 64px);
+  max-width: 700px; margin: 1rem auto 2.5rem;
+  position: relative; z-index: 1;
+}
+.cta-section .section-label { position: relative; z-index: 1; }
+.cta-main-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 1rem 2.5rem;
+  background: var(--ink);
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  font-weight: 400;
+  transition: all .25s;
+  position: relative; z-index: 1;
+}
+.cta-main-btn:hover {
+  background: var(--gold);
+  color: var(--ink);
+}
+.cta-arrow { font-size: 16px; transition: transform .2s; }
+.cta-main-btn:hover .cta-arrow { transform: translateX(4px); }
+.cta-sub {
+  margin-top: 1.5rem;
+  font-size: 12px; color: var(--ink-muted);
+  letter-spacing: .5px;
+  position: relative; z-index: 1;
+}
+ 
+/* FOOTER */
+footer {
+  padding: 2rem 3rem;
+  border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 16px; font-weight: 500;
+  color: var(--ink-soft);
+}
+.footer-note {
+  font-size: 11px; color: var(--ink-muted); letter-spacing: .5px;
+}
+.footer-link {
+  font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--ink-soft); text-decoration: none;
+  transition: color .2s;
+}
+.footer-link:hover { color: var(--gold); }
+ 
+/* ANIMATIONS */
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes scrollPulse {
+  0%, 100% { opacity: .4; }
+  50% { opacity: 1; }
+}
+ 
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+ 
+@media (max-width: 768px) {
+  nav { padding: 1rem 1.25rem; }
+  .nav-links { display: none; }
+  .hero { padding: 0 1.25rem 4rem; }
+  section { padding: 4rem 1.25rem; }
+  .how-grid { grid-template-columns: 1fr; }
+  .how-item { border-right: none; }
+  .how-item:nth-last-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .how-item:last-child { border-bottom: none; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .p-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); }
+  .p-card:last-child { border-bottom: none; }
+  .deliverable-grid { grid-template-columns: 1fr 1fr; }
+  .d-item:nth-child(2n) { border-right: none; }
+  .d-item { border-bottom: 1px solid var(--line); }
+  footer { flex-direction: column; gap: 1rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+ 
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+ 
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Umesh Magar</a>
+  <ul class="nav-links">
+    <li><a href="#process">Process</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#deliverables">Deliverables</a></li>
+  </ul>
+  <a href="https://linkedin.com/in/umesh-magar" target="_blank" class="nav-cta">Connect</a>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-line"></div>
+  <div class="hero-bg-line2"></div>
+  <div class="hero-index">Lead Generation — India B2B</div>
+  <p class="hero-eyebrow">Digital Marketing Agencies · India</p>
+  <h1 class="hero-title">
+    Qualified <em>Decision-Makers.</em><br>
+    Delivered.
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Manually researched B2B prospect lists for Digital Marketing Agencies.<br>
+      Verified contacts. India-focused. Zero junk leads.
+    </p>
+    <div class="hero-stat-row">
+      <div class="hero-stat">
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Manual Research</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">0</div>
+        <div class="hero-stat-label">Scraped Data</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+ 
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><div class="marquee-dot"></div>Verified Emails</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Founder-Level Contacts</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>ICP-Filtered Lists</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Pain Signals Per Lead</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Google Sheets Delivery</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>India B2B Focus</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Decision Makers Only</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Zero Duplicates</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Verified Emails</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Founder-Level Contacts</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>ICP-Filtered Lists</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Pain Signals Per Lead</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Google Sheets Delivery</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>India B2B Focus</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Decision Makers Only</div>
+    <div class="marquee-item"><div class="marquee-dot"></div>Zero Duplicates</div>
+  </div>
+</div>
+ 
+<!-- HOW IT WORKS -->
+<section id="process">
+  <p class="section-label reveal">Process</p>
+  <h2 class="section-title reveal">How it <em>works</em></h2>
+  <div class="how-grid reveal">
+    <div class="how-item">
+      <div class="how-num">01</div>
+      <p class="how-step-label">Define</p>
+      <h3 class="how-title">You define your ideal client</h3>
+      <p class="how-desc">Tell me your target vertical, city, company size, and any other filters. The more specific, the sharper the list.</p>
+    </div>
+    <div class="how-item">
+      <div class="how-num">02</div>
+      <p class="how-step-label">Research</p>
+      <h3 class="how-title">Manual prospect research</h3>
+      <p class="how-desc">Every lead is manually sourced — LinkedIn, company websites, verified email tools. No automated scraping. No bulk export junk.</p>
+    </div>
+    <div class="how-item">
+      <div class="how-num">03</div>
+      <p class="how-step-label">Verify</p>
+      <h3 class="how-title">Data verified before delivery</h3>
+      <p class="how-desc">LinkedIn profiles checked, websites confirmed live, emails verified via Hunter.io. Partial or unverifiable data is flagged — never hidden.</p>
+    </div>
+    <div class="how-item">
+      <div class="how-num">04</div>
+      <p class="how-step-label">Deliver</p>
+      <h3 class="how-title">Outreach-ready Google Sheet</h3>
+      <p class="how-desc">Clean, structured, shareable. Every lead includes a pain signal pulled from their profile — your first outreach hook, already written.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <p class="section-label reveal">Pricing</p>
+  <h2 class="section-title reveal">Choose your <em>volume</em></h2>
+  <div class="pricing-grid reveal">
+ 
+    <!-- STARTER -->
+    <div class="p-card">
+      <p class="p-tier">Tier 01</p>
+      <p class="p-name">Starter</p>
+      <p class="p-tagline">Test quality before you commit to scale.</p>
+      <div class="p-volume">
+        <div class="p-vol-num">100</div>
+        <div class="p-vol-label">Verified Leads</div>
+      </div>
+      <p class="p-section-label">What you get</p>
+      <div class="p-feats">
+        <div class="p-feat"><span class="p-feat-icon">✓</span><span>Founder / CEO / Director only</span></div>
+        <div class="p-feat"><span class="p-feat-icon">✓</span><span>Company name, size &amp; website verified</span></div>
+        <div class="p-feat"><span class="p-feat-icon">✓</span><span>LinkedIn URL — active profiles only</span></div>
+        <div class="p-feat"><span class="p-feat-icon">✓</span><span>Business email or contact page</span></div>
+        <div class="p-feat"><span class="p-feat-icon">✓</span><span>City-level location targeting</span></div>
+        <div class="p-feat"><span class="p-feat-icon">✓</span><span>ICP match rating per lead</span></div>
+        <div class="p-feat"><span class="p-feat-icon">✓</span><span>Google Sheets delivery</span></div>
+      </div>
+      <div class="p-price-block">
+        <div class="p-price">₹3,499</div>
+        <div class="p-price-meta">one-time · no retainer</div>
+        <div class="p-delivery">Delivered in 3–4 days</div>
+        <a href="https://linkedin.com/in/umesh-magar" target="_blank" class="p-cta">Enquire on LinkedIn →</a>
+      </div>
+    </div>
+ 
+    <!-- GROWTH -->
+    <div class="p-card featured">
+      <div class="p-featured-tag">Most Popular</div>
+      <p class="p-tier">Tier 02</p>
+      <p class="p-name">Growth</p>
+      <p class="p-tagline">For agencies actively running outreach campaigns.</p>
+      <div class="p-volume">
+        <div class="p-vol-num">300</div>
+        <div class="p-vol-label">Verified Leads</div>
+      </div>
+      <p class="p-section-label">Everything in Starter, plus</p>
+      <div class="p-feats">
+        <div class="p-feat"><span class="p-feat-icon plus">+</span><span>Verified direct email — CEO/Founder level</span></div>
+        <div class="p-feat"><span class="p-feat-icon plus">+</span><span>Industry vertical they serve</span></div>
+        <div class="p-feat"><span class="p-feat-icon plus">+</span><span>Client acquisition method signal</span></div>
+        <div class="p-feat"><span class="p-feat-icon plus">+</span><span>Ad spend signal per lead</span></div>
+        <div class="p-feat"><span class="p-feat-icon plus">+</span><span>1-line pain signal — your outreach hook</span></div>
+        <div class="p-feat"><span class="p-feat-icon plus">+</span><span>Duplicate-free, outreach-ready format</span></div>
+      </div>
+      <div class="p-price-block">
+        <div class="p-price">₹7,999</div>
+        <div class="p-price-meta">one-time · no retainer</div>
+        <div class="p-delivery">Delivered in 4–5 days</div>
+        <a href="https://linkedin.com/in/umesh-magar" target="_blank" class="p-cta featured-cta">Enquire on LinkedIn →</a>
+      </div>
+    </div>
+ 
+    <!-- ELITE -->
+    <div class="p-card">
+      <p class="p-tier">Tier 03</p>
+      <p class="p-name">Agency Elite</p>
+      <p class="p-tagline">For agencies scaling outreach at full capacity.</p>
+      <div class="p-volume">
+        <div class="p-vol-num">500+</div>
+        <div class="p-vol-label">Verified Leads</div>
+      </div>
+      <p class="p-section-label">Everything in Growth, plus</p>
+      <div class="p-feats">
+        <div class="p-feat"><span class="p-feat-icon star">★</span><span>WhatsApp / phone where available</span></div>
+        <div class="p-feat"><span class="p-feat-icon star">★</span><span>Multi-channel — Email + LinkedIn + Phone</span></div>
+        <div class="p-feat"><span class="p-feat-icon star">★</span><span>Advanced niche filter combined</span></div>
+        <div class="p-feat"><span class="p-feat-icon star">★</span><span>1 cold outreach template — niche-specific</span></div>
+        <div class="p-feat"><span class="p-feat-icon star">★</span><span>Priority delivery + 1 free revision</span></div>
+      </div>
+      <div class="p-price-block">
+        <div class="p-price">₹14,999</div>
+        <div class="p-price-meta">one-time · no retainer</div>
+        <div class="p-delivery">Priority — 5–6 days</div>
+        <a href="https://linkedin.com/in/umesh-magar" target="_blank" class="p-cta">Enquire on LinkedIn →</a>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="pricing-footnote">
+    <div class="pf-item"><div class="pf-dot"></div>India-only leads</div>
+    <div class="pf-item"><div class="pf-dot"></div>Decision-makers only</div>
+    <div class="pf-item"><div class="pf-dot"></div>No scraped data</div>
+    <div class="pf-item"><div class="pf-dot"></div>Google Sheets format</div>
+    <div class="pf-item"><div class="pf-dot"></div>Manual research every time</div>
+  </div>
+</section>
+ 
+<!-- DELIVERABLES -->
+<section class="deliverable-section" id="deliverables">
+  <p class="section-label reveal">What You Receive</p>
+  <h2 class="section-title reveal">Every lead. <em>Every column.</em></h2>
+  <div class="deliverable-grid reveal">
+    <div class="d-item">
+      <div class="d-icon">👤</div>
+      <h3 class="d-title">Decision Maker</h3>
+      <p class="d-desc">Full name, exact job title, and company. Founder / CEO / Director only. No mid-level contacts ever.</p>
+    </div>
+    <div class="d-item">
+      <div class="d-icon">📧</div>
+      <h3 class="d-title">Verified Contact</h3>
+      <p class="d-desc">Business email verified via Hunter.io. LinkedIn URL confirmed active. Phone / WhatsApp where available.</p>
+    </div>
+    <div class="d-item">
+      <div class="d-icon">🎯</div>
+      <h3 class="d-title">ICP Signal</h3>
+      <p class="d-desc">Company size, city, industry they serve, and current client acquisition method — so you know who to prioritize.</p>
+    </div>
+    <div class="d-item">
+      <div class="d-icon">💡</div>
+      <h3 class="d-title">Pain Hook</h3>
+      <p class="d-desc">One specific signal pulled from their LinkedIn profile. Your opening line for outreach — already done.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- FINAL CTA -->
+<section class="cta-section">
+  <div class="cta-bg-circle"></div>
+  <div class="cta-bg-circle2"></div>
+  <p class="section-label reveal">Ready to Start?</p>
+  <h2 class="section-title reveal">Stop guessing.<br><em>Start reaching.</em></h2>
+  <a href="https://linkedin.com/in/umesh-magar" target="_blank" class="cta-main-btn reveal">
+    Message on LinkedIn <span class="cta-arrow">→</span>
+  </a>
+  <p class="cta-sub reveal">Response within 24 hours · India B2B only</p>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Umesh Magar</div>
+  <div class="footer-note">B2B Lead Generation · Digital Marketing Agencies · India</div>
+  <a href="https://linkedin.com/in/umesh-magar" target="_blank" class="footer-link">LinkedIn →</a>
+</footer>
+ 
+<script>
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
+(function loop(){ rx += (mx-rx)*.12; ry += (my-ry)*.12; ring.style.left = rx+'px'; ring.style.top = ry+'px'; requestAnimationFrame(loop); })();
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width='14px'; cursor.style.height='14px'; ring.style.width='48px'; ring.style.height='48px'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width='8px'; cursor.style.height='8px'; ring.style.width='32px'; ring.style.height='32px'; });
+});
+ 
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); });
+ 
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
+ 
